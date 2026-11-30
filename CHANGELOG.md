@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.0.23
+
+- build(deps): bump github.com/KimMachineGun/automemlimit
+- build(deps): bump github.com/steadybit/extension-kit
+- build(deps): bump the steadybit group across 1 directory with 3 updates
+- chore: remove invalid artifacthub.io/images annotation
+- ci: CLA check with a GitHub App token (#198)
+- ci: restart test environments without the deployer token (#202)
+- ci: stop passing unused secrets to the shared workflow (#200)
+
 ## v1.0.22
 
 - chore(deps): bump golang.org/x/net to v0.62.0
