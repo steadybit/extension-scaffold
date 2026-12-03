@@ -112,17 +112,17 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 // The passed in state is included in the subsequent calls to start/status/stop.
 // So the state should contain all information needed to execute the action and even more important: to be able to stop it.
 func (l *logAction) Prepare(_ context.Context, state *LogActionState, request action_kit_api.PrepareActionRequestBody) (*action_kit_api.PrepareResult, error) {
-	log.Info().Str("message", state.FormattedMessage).Msg("Logging in log action **prepare**")
-
 	var config LogActionConfig
 	if err := extconversion.Convert(request.Config, &config); err != nil {
 		return nil, extension_kit.ToError("Failed to unmarshal the config.", err)
 	}
 
 	state.FormattedMessage = fmt.Sprintf(config.Message, request.Target.Name)
+	log.Info().Str("message", state.FormattedMessage).Msg("Logging in log action **prepare**")
 
 	return &action_kit_api.PrepareResult{
-		//These messages will show up in agent log
+		// Messages show up in the experiment run's log on the platform, where users and Steadybuddy read them.
+		// The zerolog lines above only go to this extension's own log.
 		Messages: new([]action_kit_api.Message{
 			{
 				Level:   extutil.Ptr(action_kit_api.Info),
@@ -138,7 +138,7 @@ func (l *logAction) Start(_ context.Context, state *LogActionState) (*action_kit
 	log.Info().Str("message", state.FormattedMessage).Msg("Logging in log action **start**")
 
 	return &action_kit_api.StartResult{
-		//These messages will show up in agent log
+		// Messages show up in the experiment run's log on the platform.
 		Messages: new([]action_kit_api.Message{
 			{
 				Level:   extutil.Ptr(action_kit_api.Info),
@@ -150,19 +150,15 @@ func (l *logAction) Start(_ context.Context, state *LogActionState) (*action_kit
 // Status is optional.
 // If you implement that it will be called periodically to check the status of the action.
 // You can use the result to signal that the action is done and to return messages/errors/metrics or artifacts
+// Status runs on every call interval (here every second), so log at debug level and only return
+// Messages when something changed: each Message is a line in the experiment run's log.
 func (l *logAction) Status(_ context.Context, state *LogActionState) (*action_kit_api.StatusResult, error) {
-	log.Info().Str("message", state.FormattedMessage).Msg("Logging in log action **status**")
+	log.Debug().Str("message", state.FormattedMessage).Msg("Logging in log action **status**")
 
 	return &action_kit_api.StatusResult{
 		//indicate that the action is still running
 		Completed: false,
-		//These messages will show up in agent log
-		Messages: new([]action_kit_api.Message{
-			{
-				Level:   extutil.Ptr(action_kit_api.Info),
-				Message: fmt.Sprintf("Status for logging '%s'", state.FormattedMessage),
-			},
-		})}, nil
+	}, nil
 }
 
 // Stop is called to stop the action
@@ -170,10 +166,10 @@ func (l *logAction) Status(_ context.Context, state *LogActionState) (*action_ki
 // It should be implemented in a immutable way, as the agent might to retries if the stop method timeouts.
 // You can use the result to return messages/errors/metrics or artifacts
 func (l *logAction) Stop(_ context.Context, state *LogActionState) (*action_kit_api.StopResult, error) {
-	log.Info().Str("message", state.FormattedMessage).Msg("Logging in log action **status**")
+	log.Info().Str("message", state.FormattedMessage).Msg("Logging in log action **stop**")
 
 	return &action_kit_api.StopResult{
-		//These messages will show up in agent log
+		// Messages show up in the experiment run's log on the platform.
 		Messages: new([]action_kit_api.Message{
 			{
 				Level:   extutil.Ptr(action_kit_api.Info),
