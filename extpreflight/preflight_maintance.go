@@ -34,8 +34,8 @@ func (preflight *MaintenanceWindowPreflight) Describe() preflight_kit_api.Prefli
 	return preflight_kit_api.PreflightDescription{
 		Id:                      "com.example.preflights.maintenance-window",
 		Version:                 "v0.1.0",
-		Label:                   "Maintenance Window Check",
-		Description:             "Ensures experiments only run during specified maintenance windows",
+		Label:                   "Maintenance window check",
+		Description:             "Ensures experiments only run during specified maintenance windows.",
 		Icon:                    new("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEyIDIxQzE2Ljk3MDYgMjEgMjEgMTYuOTcwNiAyMSAxMkMyMSA3LjAyOTQ0IDE2Ljk3MDYgMyAxMiAzQzcuMDI5NDQgMyAzIDcuMDI5NDQgMyAxMkMzIDE2Ljk3MDYgNy4wMjk0NCAyMSAxMiAyMVoiIHN0cm9rZT0iIzE4MTgxOCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTEyIDYuNzVWMTJINi43NjgwMSIgc3Ryb2tlPSIjMTgxODE4IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K"),
 		TargetAttributeIncludes: []string{"host.hostname", "k8s.deployment"},
 		// Define endpoint references for the preflight lifecycle
@@ -92,7 +92,7 @@ func (preflight *MaintenanceWindowPreflight) Status(_ context.Context, state *Ma
 			Completed: true,
 			Error: &preflight_kit_api.PreflightKitError{
 				Title:  "Outside maintenance window",
-				Detail: new("Experiment is scheduled outside the allowed maintenance window (8 PM to 6 AM UTC)"),
+				Detail: new("Experiment is scheduled outside the allowed maintenance window (8 PM to 6 AM UTC)."),
 				Status: extutil.Ptr(preflight_kit_api.Failed),
 			},
 		}, nil
