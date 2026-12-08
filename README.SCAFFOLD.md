@@ -29,7 +29,7 @@ extensions:
 Detailed information about agent and extension installation in kubernetes can also be found in
 our [documentation](https://docs.steadybit.com/install-and-configure/install-agent/install-on-kubernetes).
 
-#### Recommended (via agent helm chart)
+#### Recommended (via agent Helm chart)
 
 All extensions provide a helm chart that is also integrated in the
 [helm-chart](https://github.com/steadybit/helm-charts/tree/main/charts/steadybit-agent) of the agent.
@@ -44,7 +44,7 @@ Additional configuration options can be found in
 the [helm-chart](https://github.com/steadybit/extension-scaffold/blob/main/charts/steadybit-extension-scaffold/values.yaml) of the
 extension.
 
-#### Alternative (via own helm chart)
+#### Alternative (via own Helm chart)
 
 If you need more control, you can install the extension via its
 dedicated [helm-chart](https://github.com/steadybit/extension-scaffold/blob/main/charts/steadybit-extension-scaffold).
@@ -61,7 +61,7 @@ helm upgrade steadybit-extension-scaffold \
     steadybit-extension-scaffold/steadybit-extension-scaffold
 ```
 
-### Linux Package
+### Linux package
 
 Please use
 our [agent-linux.sh script](https://docs.steadybit.com/install-and-configure/install-agent/install-on-linux-hosts)
@@ -76,7 +76,7 @@ Make sure that the extension is registered with the agent. In most cases this is
 the [documentation](https://docs.steadybit.com/install-and-configure/install-agent/extension-registration) for more
 information about extension registration and how to verify.
 
-## Version and Revision
+## Version and revision
 
 The version and revision of the extension:
 - are printed during the startup of the extension
