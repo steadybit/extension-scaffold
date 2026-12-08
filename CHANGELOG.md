@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- fix: sentence case for labels, the advice and preflight names and error titles, following the [wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md), so new extensions copied from the scaffold start in sentence case
+
 ## v1.0.24
 
 - chore(deps): bump extension-kit to v1.13.1 and discovery-kit SDK to v1.5.1
