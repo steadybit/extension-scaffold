@@ -27,7 +27,7 @@ func (preflight *SimplePreflight) Describe() preflight_kit_api.PreflightDescript
 		Id:                      "com.steadybit.extension_loadtest.preflight.simple",
 		Version:                 "v0.0.1",
 		Label:                   "Simple preflight",
-		Description:             "This is a preflight that always succeed.",
+		Description:             "This is a preflight that always succeeds.",
 		TargetAttributeIncludes: []string{"host.hostname", "k8s.deployment"},
 		Start:                   preflight_kit_api.MutatingEndpointReference{},
 		Status: preflight_kit_api.MutatingEndpointReferenceWithCallInterval{
