@@ -49,7 +49,7 @@ func (d *robotDiscovery) DescribeTarget() discovery_kit_api.TargetDescription {
 		Label: discovery_kit_api.PluralLabel{One: "Robot", Other: "Robots"},
 
 		// Category for the targets to appear in
-		Category: new("example"),
+		Category: new("Example"),
 
 		// Specify attributes shown in table columns and to be used for sorting
 		Table: discovery_kit_api.Table{

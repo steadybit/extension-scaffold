@@ -10,7 +10,7 @@ change:
 	- battery
 ```
 
-### Read More
+### Read more
 
 [Link example](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)
 

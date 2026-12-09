@@ -1,4 +1,4 @@
-# Steadybit Extension Scaffold
+# Steadybit extension scaffold
 
 This repository contains a scaffold with a sample implementation of a [Steadybit extension](https://docs.steadybit.com/integrate-with-steadybit/extensions). You may find this repository helpful…
 
@@ -7,7 +7,7 @@ This repository contains a scaffold with a sample implementation of a [Steadybit
 
 Please follow one of the links above to move to the appropriate documentation sections.
 
-## Understanding the Extension Mechanism
+## Understanding the extension mechanism
 
 One of the best ways to understand the extension mechanism is to run an extension and experiment with its APIs. We have prepared Ona / Gitpod and GitHub codespaces setups to make this as easy as possible for you.
 
@@ -19,7 +19,7 @@ When you click one of these buttons, you will be directed to an online editor wi
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?hide_repo_select=true&ref=main&repo=595972094)
 
 
-## For Extension Authors
+## For extension authors
 
 **Note:** We recommend that you [understand the extension mechanism](#understanding-the-extension-mechanism) before following these instructions.
 

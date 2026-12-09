@@ -10,7 +10,7 @@ To build and run this extension scaffold locally, you need:
 - [Docker](https://www.docker.com/) (required for `make container` and container-based tests)
 - [Helm](https://helm.sh/docs/intro/install/) and [helm-unittest](https://github.com/helm-unittest/helm-unittest) (for chart development; `make charttesting` and `make chartlint`)
 
-## Getting Started
+## Getting started
 
 1. Clone the repository
 2. `$ make tidy`
@@ -30,7 +30,7 @@ The `Makefile` in the project root contains commands to easily run common admin 
 | `$ make container` | Build the container image (`extension-scaffold:latest`) using Docker buildx.                          |
 | `$ make eject`     | Replace the scaffold's README, LICENSE, CHANGELOG and CONTRIBUTING with the extension-author starting points (run this once after copying the scaffold). |
 
-## Releasing the Code/Docker Image
+## Releasing the code/Docker image
 
 To make a new release, do the following:
 
@@ -39,7 +39,7 @@ To make a new release, do the following:
  3. Set the tag `git tag -a vX.X.X -m vX.X.X`
  4. Push the tag.
 
-## Releasing Helm Chart Changes
+## Releasing Helm chart changes
 
  1. Update the version number in the [Chart.yaml](./charts/steadybit-extension-scaffold/Chart.yaml)
  2. Commit and push the changes.

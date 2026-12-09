@@ -56,7 +56,7 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 			// A template can be used to pre-fill a selection
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label: "robot name",
+					Label: "Robot name",
 					Query: "robot.name=\"\"",
 				},
 			}),
@@ -114,7 +114,7 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 func (l *logAction) Prepare(_ context.Context, state *LogActionState, request action_kit_api.PrepareActionRequestBody) (*action_kit_api.PrepareResult, error) {
 	var config LogActionConfig
 	if err := extconversion.Convert(request.Config, &config); err != nil {
-		return nil, extension_kit.ToError("Failed to unmarshal the config.", err)
+		return nil, extension_kit.ToError("Failed to unmarshal the config", err)
 	}
 
 	state.FormattedMessage = fmt.Sprintf(config.Message, request.Target.Name)
