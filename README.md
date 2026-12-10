@@ -5,7 +5,7 @@ This repository contains a scaffold with a sample implementation of a [Steadybit
  - [When you want to understand what Steadybit extensions are](#understanding-the-extension-mechanism).
  - [When you want to build a Steadybit extension](#for-extension-authors)
 
-Please follow one of the links above to move to the appropriate documentation sections.
+Follow one of the links above to move to the appropriate documentation sections.
 
 ## Understanding the extension mechanism
 
