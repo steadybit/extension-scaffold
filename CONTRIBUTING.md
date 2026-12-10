@@ -17,6 +17,13 @@ To build and run this extension scaffold locally, you need:
 3. `$ make run`
 4. `$ open http://localhost:8080`
 
+## Texts users read
+
+Labels, descriptions, hints, error messages and the extension's Reliability Hub entries follow the
+[wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md): sentence case, product names
+in their vendor's spelling, and when to end with a full stop. The Claude review on pull requests checks new and
+changed texts against it.
+
 ## Tasks
 
 The `Makefile` in the project root contains commands to easily run common admin tasks. Run `make help` to list all available targets.
