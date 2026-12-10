@@ -126,7 +126,7 @@ func (l *logAction) Prepare(_ context.Context, state *LogActionState, request ac
 		Messages: new([]action_kit_api.Message{
 			{
 				Level:   extutil.Ptr(action_kit_api.Info),
-				Message: fmt.Sprintf("Prepared logging '%s'", state.FormattedMessage),
+				Message: fmt.Sprintf("Prepared logging \"%s\"", state.FormattedMessage),
 			},
 		})}, nil
 }
@@ -142,7 +142,7 @@ func (l *logAction) Start(_ context.Context, state *LogActionState) (*action_kit
 		Messages: new([]action_kit_api.Message{
 			{
 				Level:   extutil.Ptr(action_kit_api.Info),
-				Message: fmt.Sprintf("Started logging '%s'", state.FormattedMessage),
+				Message: fmt.Sprintf("Started logging \"%s\"", state.FormattedMessage),
 			},
 		})}, nil
 }
@@ -173,7 +173,7 @@ func (l *logAction) Stop(_ context.Context, state *LogActionState) (*action_kit_
 		Messages: new([]action_kit_api.Message{
 			{
 				Level:   extutil.Ptr(action_kit_api.Info),
-				Message: fmt.Sprintf("Stopped logging '%s'", state.FormattedMessage),
+				Message: fmt.Sprintf("Stopped logging \"%s\"", state.FormattedMessage),
 			},
 		})}, nil
 }
