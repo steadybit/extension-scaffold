@@ -10,7 +10,7 @@
 					"parameters": {
 						"duration": "40s"
 					},
-					"customLabel": "TODO VALIDATION: GIVEN: ${target.attr('robot.name')} does not works properly"
+					"customLabel": "TODO VALIDATION: GIVEN: ${target.attr('robot.name')} does not work properly"
 				},
 				{
 					"type": "action",

@@ -46,7 +46,7 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.log", TargetType),
 		Label:       "Log",
-		Description: "Collects information about the monitor status and optionally verifies that the monitor has an expected status.",
+		Description: "Logs a message for the robot to the extension's console.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(targetIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
