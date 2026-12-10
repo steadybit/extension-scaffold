@@ -19,7 +19,7 @@ To build and run this extension locally, you need:
 
 ## Texts users read
 
-Labels, descriptions, parameters, attributes, error messages and the extension's Reliability Hub entries follow the
+Labels, descriptions, hints, error messages and the extension's Reliability Hub entries follow the
 [wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md): sentence case, product names
 in their vendor's spelling, and when to end with a full stop. The Claude review on pull requests checks new and
 changed texts against it.
