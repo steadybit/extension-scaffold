@@ -1,4 +1,4 @@
-Maintain your robots by send some log command to hin.
+Maintain your robots by sending them a log command.
 
 Maintenance protocol example
 ```yaml
