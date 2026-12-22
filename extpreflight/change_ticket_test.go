@@ -45,6 +45,7 @@ func Test_ChangeTicketPreflight_Start(t *testing.T) {
 		require.NoError(t, err)
 		require.NotNil(t, result.Error)
 		assert.Equal(t, "No change ticket", result.Error.Title)
+		assert.Equal(t, "Set the property \"changeTicket\" of the experiment to an approved change ticket, for example CHG-1001. If the experiment has no such property, ask an admin to create it under Settings > Properties.", *result.Error.Detail)
 		assert.Equal(t, preflight_kit_api.Failed, *result.Error.Status)
 	})
 

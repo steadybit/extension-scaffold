@@ -99,7 +99,7 @@ func (preflight *ChangeTicketPreflight) Start(_ context.Context, state *ChangeTi
 		return &preflight_kit_api.StartResult{
 			Error: &preflight_kit_api.PreflightKitError{
 				Title:  "No change ticket",
-				Detail: extutil.Ptr(fmt.Sprintf("Set the property %q of the experiment to an approved change ticket, for example CHG-1001.", propertyKey)),
+				Detail: extutil.Ptr(fmt.Sprintf("Set the property %q of the experiment to an approved change ticket, for example CHG-1001. If the experiment has no such property, ask an admin to create it under Settings > Properties.", propertyKey)),
 				Status: extutil.Ptr(preflight_kit_api.Failed),
 			},
 		}, nil
