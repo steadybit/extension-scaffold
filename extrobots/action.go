@@ -14,6 +14,7 @@ import (
 	"github.com/steadybit/extension-kit/extbuild"
 	"github.com/steadybit/extension-kit/extconversion"
 	"github.com/steadybit/extension-kit/extutil"
+	"strings"
 )
 
 type logAction struct{}
@@ -117,7 +118,7 @@ func (l *logAction) Prepare(_ context.Context, state *LogActionState, request ac
 		return nil, extension_kit.ToError("Failed to unmarshal the config", err)
 	}
 
-	state.FormattedMessage = fmt.Sprintf(config.Message, request.Target.Name)
+	state.FormattedMessage = formatMessage(config.Message, request.Target.Name)
 	log.Info().Str("message", state.FormattedMessage).Msg("Logging in log action **prepare**")
 
 	return &action_kit_api.PrepareResult{
@@ -176,4 +177,11 @@ func (l *logAction) Stop(_ context.Context, state *LogActionState) (*action_kit_
 				Message: fmt.Sprintf("Stopped logging \"%s\"", state.FormattedMessage),
 			},
 		})}, nil
+}
+
+// formatMessage inserts the robot name wherever the message says %s. The message is typed by the
+// user, so it must not be used as a format string: a message without %s, or with another verb,
+// would end up in the log with fmt's error markers.
+func formatMessage(message string, robotName string) string {
+	return strings.ReplaceAll(message, "%s", robotName)
 }

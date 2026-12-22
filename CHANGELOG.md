@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- fix: the log action no longer treats the message as a format string, so a message without `%s` is logged as it is
+- fix: the robot maintenance advice uses the robot icon
+- fix: the requests for attribute descriptions and advice in `README.http` use the paths the extension serves
+- fix: the GitHub Codespaces setup starts the extension again
+
 ## v1.0.26
 
 ### Dependency updates
