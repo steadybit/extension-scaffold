@@ -49,7 +49,7 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 		Label:       "Log",
 		Description: "Logs a message for the robot to the extension's console.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
-		Icon:        new(targetIcon),
+		Icon:        new(TargetIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
 			// The target type this action is for
 			TargetType: TargetType,
