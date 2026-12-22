@@ -34,8 +34,8 @@ To use this scaffold, you need to:
 
  1. Get a copy of this scaffold. [Use GitHub's repository template feature](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template), [fork the repository](https://github.com/steadybit/extension-scaffold/fork) or [download it](https://github.com/steadybit/extension-scaffold/archive/refs/heads/main.zip).
  2. Execute `make eject` within the copy to replace the readme, license etc. files with some more appropriate starting points.
- 3. Delete the `.github/workflows/cla.yml` workflow or allow access to the access for CLA verification.
- 4. Rename all occurrences of `extension-scaffold` to `extension-{{other name}}`
+ 3. Delete the `.github/workflows/cla.yml` workflow or set up your own CLA verification.
+ 4. Rename all occurrences of `extension-scaffold` to `extension-{{other name}}`, and all occurrences of `extension_scaffold` to `extension_{{other name}}`. The second form is part of the ids of the actions, target types, advice and preflight actions, for example `com.steadybit.extension_scaffold.robot`. Replace the `com.steadybit` prefix of these ids and the `github.com/steadybit` part of the Go module path with your own as well.
  5. Verify that the Docker and Helm installation instructions are correct in the `README.md`
  6. Create an empty branch named "gh-pages"
  7. Configure the GitHub repository:
@@ -82,7 +82,7 @@ You can test this extension by deploying a Steadybit agent in a local minikube c
      steadybit/steadybit-agent
    ```
 
-The `agent.env[0].value=STEADYBIT_AGENT_EXTENSIONS_REGISTRATIONS_0_URL` is the URL of your locally running extension.
+The environment variable `STEADYBIT_AGENT_EXTENSIONS_REGISTRATIONS_0_URL` holds the URL of your locally running extension.
 If you are using an on-prem Steadybit platform, you can set the `agent.registerUrl` to your on-prem URL. If you are using our SaaS platform, you can set it to `https://platform.steadybit.com`.
 
 3. After successful installation, you should be able to see your extension's functionality in the Steadybit Platform.

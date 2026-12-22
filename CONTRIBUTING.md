@@ -6,7 +6,6 @@ To build and run this extension scaffold locally, you need:
 
 - [Go](https://go.dev/dl/) 1.26 or later
 - [GNU Make](https://www.gnu.org/software/make/)
-- [GoReleaser](https://goreleaser.com/) (used by `make build`)
 - [Docker](https://www.docker.com/) (required for `make container` and container-based tests)
 - [Helm](https://helm.sh/docs/intro/install/) and [helm-unittest](https://github.com/helm-unittest/helm-unittest) (for chart development; `make charttesting` and `make chartlint`)
 
