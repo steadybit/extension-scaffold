@@ -87,8 +87,8 @@ func main() {
 	//This will register the coverage endpoints for the extension (used by action_kit_test)
 	action_kit_sdk.RegisterCoverageEndpoints()
 
-	preflight_kit_sdk.RegisterPreflight(extpreflight.NewSimplePreflight())
 	preflight_kit_sdk.RegisterPreflight(extpreflight.NewMaintenanceWindowPreflight())
+	preflight_kit_sdk.RegisterPreflight(extpreflight.NewChangeTicketPreflight())
 
 	exthttp.RegisterRevisionedHandler("/", getExtensionList)
 

@@ -4,6 +4,8 @@
 package config
 
 import (
+	"time"
+
 	"github.com/kelseyhightower/envconfig"
 	"github.com/rs/zerolog/log"
 	"github.com/steadybit/advice-kit/go/advice_kit_sdk"
@@ -20,6 +22,22 @@ type Specification struct {
 	DiscoveryAttributesExcludesRobot []string `json:"discoveryAttributesExcludesRobot" split_words:"true" required:"false"`
 	// variable STEADYBIT_EXTENSION_ACTIVE_ADVICE_LIST="robot_maintenance". To activate all advice, set the value to "*". To exclude some advice, set the value to e.g. "com.steadybit.extension_scaffold.advice.robot-maintenance".
 	advice_kit_sdk.AdviceConfig
+	// The maintenance window preflight lets experiments run between these two times of day (HH:MM) in the
+	// given timezone. A window whose end is before its start runs over midnight. To be set through the
+	// variables STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_START, ..._END and ..._TIMEZONE.
+	MaintenanceWindowStart    string `json:"maintenanceWindowStart" split_words:"true" required:"false" default:"20:00"`
+	MaintenanceWindowEnd      string `json:"maintenanceWindowEnd" split_words:"true" required:"false" default:"06:00"`
+	MaintenanceWindowTimezone string `json:"maintenanceWindowTimezone" split_words:"true" required:"false" default:"UTC"`
+	// The change ticket preflight reads the ticket from the experiment property with this key.
+	// variable STEADYBIT_EXTENSION_CHANGE_TICKET_PROPERTY_KEY="changeTicket".
+	ChangeTicketPropertyKey string `json:"changeTicketPropertyKey" split_words:"true" required:"false" default:"changeTicket"`
+	// The change ticket preflight writes who approved the ticket to the property with this key. Leave it
+	// empty to write nothing. variable STEADYBIT_EXTENSION_CHANGE_APPROVED_BY_PROPERTY_KEY="changeApprovedBy".
+	ChangeApprovedByPropertyKey string `json:"changeApprovedByPropertyKey" split_words:"true" required:"false" default:"changeApprovedBy"`
+	// Makes the mock change system report an incident this long after an experiment started, so that
+	// you can watch a preflight cancel a running experiment. Off by default.
+	// variable STEADYBIT_EXTENSION_SIMULATED_INCIDENT_AFTER="45s".
+	SimulatedIncidentAfter time.Duration `json:"simulatedIncidentAfter" split_words:"true" required:"false" default:"0s"`
 }
 
 var (
