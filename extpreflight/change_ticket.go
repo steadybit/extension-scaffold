@@ -26,7 +26,6 @@ const changeTicketIcon = "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdo
 //
 //   - read an experiment property (the change ticket),
 //   - keep state between the start and the status calls,
-//   - wait for something outside (the approval) by answering `Completed: false`,
 //   - write a property back to the run (who approved the ticket),
 //   - stop a running experiment when it is used with the trigger "While the experiment is running"
 //     (an incident opened during the run),
@@ -48,7 +47,6 @@ type ChangeTicketPreflightState struct {
 	TicketId string
 	// ExperimentStarted is when the experiment run started. It is not set for a check before the start.
 	ExperimentStarted *time.Time
-	Lookups           int
 }
 
 func NewChangeTicketPreflight() *ChangeTicketPreflight {
@@ -112,14 +110,14 @@ func (preflight *ChangeTicketPreflight) Start(_ context.Context, state *ChangeTi
 	return &preflight_kit_api.StartResult{}, nil
 }
 
-// Status decides. Steadybit calls it at the call interval until the result says `Completed: true`.
+// Status decides. Steadybit calls it at the call interval until the result says `Completed: true`,
+// which this preflight does with its first answer.
 func (preflight *ChangeTicketPreflight) Status(_ context.Context, state *ChangeTicketPreflightState) (*preflight_kit_api.StatusResult, error) {
 	if state.ExperimentStarted != nil && preflight.changes.hasOpenIncident(preflight.now().Sub(*state.ExperimentStarted)) {
 		return failed("Incident opened during the run", "The change system reports an open incident. Experiments stop until it is resolved."), nil
 	}
 
-	state.Lookups++
-	ticket, err := preflight.changes.lookup(state.TicketId, state.Lookups)
+	ticket, err := preflight.changes.lookup(state.TicketId)
 	if err != nil {
 		// A returned error is a technical problem: Steadybit shows the preflight as errored, not as failed.
 		return nil, extension_kit.ToError(fmt.Sprintf("Failed to look up change ticket %s", state.TicketId), err)
@@ -127,8 +125,10 @@ func (preflight *ChangeTicketPreflight) Status(_ context.Context, state *ChangeT
 
 	switch ticket.Status {
 	case changeTicketPending:
-		// Not decided yet. Steadybit calls Status again and passes the changed state along.
-		return &preflight_kit_api.StatusResult{Completed: false}, nil
+		// The ticket has to be approved when the experiment starts, so a pending ticket is a no. A
+		// preflight that can get its answer within seconds may instead return `Completed: false`:
+		// Steadybit then calls Status again, until the preflight times out.
+		return failed("Change ticket not approved yet", fmt.Sprintf("Change ticket %s is waiting for approval. Run the experiment once it is approved.", state.TicketId)), nil
 	case changeTicketApproved:
 		return preflight.approved(state, ticket), nil
 	case changeTicketRejected:
@@ -167,7 +167,7 @@ func (preflight *ChangeTicketPreflight) approved(state *ChangeTicketPreflightSta
 // longer needs one, for example because the experiment was canceled. A preflight that reserved
 // something in Start, or that started work elsewhere, releases it here.
 func (preflight *ChangeTicketPreflight) Cancel(_ context.Context, state *ChangeTicketPreflightState) (*preflight_kit_api.CancelResult, error) {
-	log.Debug().Msgf("Change ticket check for %s ended after %d lookups. Nothing to clean up.", state.TicketId, state.Lookups)
+	log.Debug().Msgf("Change ticket check for %s ended. Nothing to clean up.", state.TicketId)
 	return &preflight_kit_api.CancelResult{}, nil
 }
 

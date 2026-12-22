@@ -3,7 +3,7 @@
 ## Unreleased
 
 - feat: the maintenance window check reads a configured time window and the clock, instead of the experiment name
-- feat: new preflight action "Change ticket check" that reads an experiment property, waits for an approval, writes a property back to the run and can stop a running experiment
+- feat: new preflight action "Change ticket check" that reads an experiment property, asks a change system, writes a property back to the run and can stop a running experiment
 - feat: the simple preflight is gone, and the maintenance window check has the id `com.steadybit.extension_scaffold.preflight.maintenance-window`
 - docs: the preflight requests in `README.http` pass the state from one call to the next
 

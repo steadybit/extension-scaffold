@@ -105,22 +105,15 @@ func Test_ChangeTicketPreflight_Status(t *testing.T) {
 		assert.Nil(t, result.Modifications)
 	})
 
-	t.Run("waits while the approval is pending", func(t *testing.T) {
+	t.Run("fails with a ticket that is not approved yet", func(t *testing.T) {
 		preflight := newTestChangeTicketPreflight(0)
-		state := ChangeTicketPreflightState{TicketId: "CHG-1002"}
 
-		for i := 0; i < 2; i++ {
-			result, err := preflight.Status(context.Background(), &state)
-			require.NoError(t, err)
-			assert.False(t, result.Completed)
-			assert.Nil(t, result.Error)
-		}
+		result, err := preflight.Status(context.Background(), &ChangeTicketPreflightState{TicketId: "CHG-1002"})
 
-		result, err := preflight.Status(context.Background(), &state)
 		require.NoError(t, err)
 		assert.True(t, result.Completed)
-		assert.Nil(t, result.Error)
-		assert.Equal(t, 3, state.Lookups)
+		assert.Equal(t, "Change ticket not approved yet", result.Error.Title)
+		assert.Equal(t, preflight_kit_api.Failed, *result.Error.Status)
 	})
 
 	t.Run("fails with a rejected ticket", func(t *testing.T) {

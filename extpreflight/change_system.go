@@ -25,8 +25,8 @@ type changeTicket struct {
 // changeSystem is what the change ticket preflight needs from a change management system. In
 // your extension, this is where the calls to your ITSM tool go.
 type changeSystem interface {
-	// lookup returns the ticket. attempt counts the lookups of one preflight execution, starting at 1.
-	lookup(ticketId string, attempt int) (changeTicket, error)
+	// lookup returns the ticket as the change system knows it right now.
+	lookup(ticketId string) (changeTicket, error)
 	// hasOpenIncident reports whether an incident is open that should stop running experiments.
 	hasOpenIncident(experimentRunningFor time.Duration) bool
 }
@@ -35,7 +35,7 @@ type changeSystem interface {
 // without one. It knows four tickets:
 //
 //   - CHG-1001 is approved.
-//   - CHG-1002 is waiting for approval on the first two lookups and approved from the third.
+//   - CHG-1002 is waiting for approval. Nobody has decided on it yet.
 //   - CHG-1003 is rejected.
 //   - CHG-9999 makes the lookup fail, like a change system that cannot be reached.
 type mockChangeSystem struct {
@@ -43,15 +43,12 @@ type mockChangeSystem struct {
 	incidentAfter time.Duration
 }
 
-func (m *mockChangeSystem) lookup(ticketId string, attempt int) (changeTicket, error) {
+func (m *mockChangeSystem) lookup(ticketId string) (changeTicket, error) {
 	switch ticketId {
 	case "CHG-1001":
 		return changeTicket{Status: changeTicketApproved, ApprovedBy: "Change Advisory Board"}, nil
 	case "CHG-1002":
-		if attempt < 3 {
-			return changeTicket{Status: changeTicketPending}, nil
-		}
-		return changeTicket{Status: changeTicketApproved, ApprovedBy: "Change Advisory Board"}, nil
+		return changeTicket{Status: changeTicketPending}, nil
 	case "CHG-1003":
 		return changeTicket{Status: changeTicketRejected}, nil
 	case "CHG-9999":
