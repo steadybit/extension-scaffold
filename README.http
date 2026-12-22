@@ -428,9 +428,9 @@ Content-Type: application/json
 
 ### While the experiment is running
 #With the trigger "While the experiment is running", Steadybit starts a new execution at every
-#interval. The run in the start request then has a start time. To watch the change ticket check
-#cancel a running experiment, start the extension with
-#`STEADYBIT_EXTENSION_SIMULATED_INCIDENT_AFTER=45s`: the mock change system then reports an
-#incident 45 seconds after the start of every experiment.
+#interval. The run in the start request then has a start time. So that you can watch the change
+#ticket check cancel a running experiment, the mock change system reports an incident 45 seconds
+#after the start of every experiment. Change the time with
+#`STEADYBIT_EXTENSION_SIMULATED_INCIDENT_AFTER`, or set it to 0 to never report an incident.
 #
 #Refer to the [PreflightKit documentation](https://github.com/steadybit/preflight-kit/blob/main/docs/preflight-api.md) to learn more.
