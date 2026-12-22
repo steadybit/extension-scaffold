@@ -6,6 +6,7 @@
 - fix: the robot maintenance advice uses the robot icon
 - fix: the requests for attribute descriptions and advice in `README.http` use the paths the extension serves
 - fix: the GitHub Codespaces setup starts the extension again
+- fix: the Helm chart version is 1.1.0, so that `helm install` no longer picks the chart 1.0.32 from January 2025
 
 ## v1.0.26
 

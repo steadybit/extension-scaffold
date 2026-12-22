@@ -37,8 +37,9 @@ To use this scaffold, you need to:
  3. Delete the `.github/workflows/cla.yml` workflow or set up your own CLA verification.
  4. Rename all occurrences of `extension-scaffold` to `extension-{{other name}}`, and all occurrences of `extension_scaffold` to `extension_{{other name}}`. The second form is part of the ids of the actions, target types, advice and preflight actions, for example `com.steadybit.extension_scaffold.robot`. Replace the `com.steadybit` prefix of these ids and the `github.com/steadybit` part of the Go module path with your own as well.
  5. Verify that the Docker and Helm installation instructions are correct in the `README.md`
- 6. Create an empty branch named "gh-pages"
- 7. Configure the GitHub repository:
+ 6. Set `version` in `charts/steadybit-extension-{{other name}}/Chart.yaml` to the version your chart should start with, for example `0.0.1`. The build raises it with every release.
+ 7. Create an empty branch named "gh-pages"
+ 8. Configure the GitHub repository:
     ```bash
     # Enable auto-merge
     gh api repos/<YOUR_ORG>/extension-<NAME> -X PATCH -f allow_auto_merge=true
@@ -55,7 +56,7 @@ To use this scaffold, you need to:
       -f 'required_pull_request_reviews=' \
       -f 'restrictions='
     ```
- 8. After the first build, ensure that you make the Docker image public through `packages -> {{your package name}} -> Package settings -> Change visibility`
+ 9. After the first build, ensure that you make the Docker image public through `packages -> {{your package name}} -> Package settings -> Change visibility`
 
 ### How to test this extension
 
