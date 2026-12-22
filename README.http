@@ -394,23 +394,9 @@ Content-Type: application/json
 #is still waiting for approval, or `"TicketId": "CHG-1003"`, which was rejected.
 #
 #### Cancel
-#Cancel is optional. Steadybit calls it at the end of every execution of the preflight: after
-#an answer, and also when it no longer needs one, for example because the experiment was
-#canceled while the preflight was still waiting. Use it to release what the preflight reserved.
-
-###
-POST http://localhost:8080/com.steadybit.extension_scaffold.preflight.change-ticket/cancel
-Content-Type: application/json
-
-{
-  "preflightActionExecutionId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  "state": {
-    "TicketId": "CHG-1001",
-    "ExperimentStarted": null
-  }
-}
-###
-
+#A preflight may also declare a cancel endpoint, to release what it reserved in start. The
+#change ticket check reserves nothing, so it has none.
+#
 ### While the experiment is running
 #With the trigger "While the experiment is running", Steadybit starts a new execution at every
 #interval. The run in the start request then has a start time. So that you can watch the change

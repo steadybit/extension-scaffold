@@ -9,7 +9,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/rs/zerolog/log"
 	extension_kit "github.com/steadybit/extension-kit"
 	"github.com/steadybit/extension-kit/extbuild"
 	"github.com/steadybit/extension-kit/extutil"
@@ -38,11 +37,9 @@ type ChangeTicketPreflight struct {
 
 // ChangeTicketPreflightState is what the preflight remembers between the calls of one execution.
 //
-// The preflight keeps nothing itself. Steadybit sends the state returned by one call along with
-// the next call, so the preflight also works when the extension restarts or runs with several
-// replicas. Only exported fields are part of the state. (For a preflight with a cancel endpoint,
-// the SDK remembers the state of the executions in progress, to cancel them when the extension
-// shuts down.)
+// The extension keeps nothing in memory. Steadybit sends the state returned by one call along
+// with the next call, so the preflight also works when the extension restarts or runs with
+// several replicas. Only exported fields are part of the state.
 type ChangeTicketPreflightState struct {
 	TicketId string
 	// ExperimentStarted is when the experiment run started. It is not set for a check before the start.
@@ -58,8 +55,7 @@ func NewChangeTicketPreflight() *ChangeTicketPreflight {
 
 // Make sure the preflight implements all required interfaces
 var (
-	_ preflight_kit_sdk.Preflight[ChangeTicketPreflightState]           = (*ChangeTicketPreflight)(nil)
-	_ preflight_kit_sdk.PreflightWithCancel[ChangeTicketPreflightState] = (*ChangeTicketPreflight)(nil)
+	_ preflight_kit_sdk.Preflight[ChangeTicketPreflightState] = (*ChangeTicketPreflight)(nil)
 )
 
 func (preflight *ChangeTicketPreflight) Describe() preflight_kit_api.PreflightDescription {
@@ -77,9 +73,9 @@ func (preflight *ChangeTicketPreflight) Describe() preflight_kit_api.PreflightDe
 		Status: preflight_kit_api.MutatingEndpointReferenceWithCallInterval{
 			CallInterval: extutil.Ptr("1s"),
 		},
-		// Declaring the cancel endpoint is optional. Steadybit calls it at the end of every execution
-		// of the preflight, whether it passed, said no, or was abandoned half way.
-		Cancel: &preflight_kit_api.MutatingEndpointReference{},
+		// This preflight has nothing to clean up, so it declares no cancel endpoint. A preflight that
+		// reserves something in Start can declare one and implement preflight_kit_sdk.PreflightWithCancel:
+		// https://github.com/steadybit/preflight-kit/blob/main/docs/preflight-api.md
 	}
 }
 
@@ -161,14 +157,6 @@ func (preflight *ChangeTicketPreflight) approved(state *ChangeTicketPreflightSta
 		}
 	}
 	return result
-}
-
-// Cancel is called at the end of every execution: after an answer, and also when Steadybit no
-// longer needs one, for example because the experiment was canceled. A preflight that reserved
-// something in Start, or that started work elsewhere, releases it here.
-func (preflight *ChangeTicketPreflight) Cancel(_ context.Context, state *ChangeTicketPreflightState) (*preflight_kit_api.CancelResult, error) {
-	log.Debug().Msgf("Change ticket check for %s ended. Nothing to clean up.", state.TicketId)
-	return &preflight_kit_api.CancelResult{}, nil
 }
 
 func failed(title string, detail string) *preflight_kit_api.StatusResult {
