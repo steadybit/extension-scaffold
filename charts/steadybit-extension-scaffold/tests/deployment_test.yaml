@@ -127,4 +127,16 @@ tests:
             - global-pull-secret
     asserts:
       - matchSnapshot: {}
-
+  - it: manifest should match snapshot with preflight settings
+    set:
+      preflight:
+        maintenanceWindow:
+          start: "09:00"
+          end: "17:00"
+          timezone: Europe/Berlin
+        changeTicket:
+          propertyKey: ticket
+          approvedByPropertyKey: approvedBy
+          simulatedIncidentAfter: "0"
+    asserts:
+      - matchSnapshot: { }

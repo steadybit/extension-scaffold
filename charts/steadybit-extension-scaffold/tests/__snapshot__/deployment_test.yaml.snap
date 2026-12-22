@@ -28,6 +28,16 @@ manifest should match snapshot using podAnnotations and Labels:
         spec:
           containers:
             - env:
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_START
+                  value: "20:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_END
+                  value: "06:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_TIMEZONE
+                  value: UTC
+                - name: STEADYBIT_EXTENSION_CHANGE_TICKET_PROPERTY_KEY
+                  value: changeTicket
+                - name: STEADYBIT_EXTENSION_SIMULATED_INCIDENT_AFTER
+                  value: 45s
                 - name: STEADYBIT_LOG_LEVEL
                   value: INFO
                 - name: STEADYBIT_LOG_FORMAT
@@ -101,6 +111,16 @@ manifest should match snapshot with TLS:
         spec:
           containers:
             - env:
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_START
+                  value: "20:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_END
+                  value: "06:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_TIMEZONE
+                  value: UTC
+                - name: STEADYBIT_EXTENSION_CHANGE_TICKET_PROPERTY_KEY
+                  value: changeTicket
+                - name: STEADYBIT_EXTENSION_SIMULATED_INCIDENT_AFTER
+                  value: 45s
                 - name: STEADYBIT_LOG_LEVEL
                   value: INFO
                 - name: STEADYBIT_LOG_FORMAT
@@ -185,6 +205,16 @@ manifest should match snapshot with custom image registry:
         spec:
           containers:
             - env:
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_START
+                  value: "20:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_END
+                  value: "06:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_TIMEZONE
+                  value: UTC
+                - name: STEADYBIT_EXTENSION_CHANGE_TICKET_PROPERTY_KEY
+                  value: changeTicket
+                - name: STEADYBIT_EXTENSION_SIMULATED_INCIDENT_AFTER
+                  value: 45s
                 - name: STEADYBIT_LOG_LEVEL
                   value: INFO
                 - name: STEADYBIT_LOG_FORMAT
@@ -258,6 +288,16 @@ manifest should match snapshot with extra env vars:
         spec:
           containers:
             - env:
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_START
+                  value: "20:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_END
+                  value: "06:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_TIMEZONE
+                  value: UTC
+                - name: STEADYBIT_EXTENSION_CHANGE_TICKET_PROPERTY_KEY
+                  value: changeTicket
+                - name: STEADYBIT_EXTENSION_SIMULATED_INCIDENT_AFTER
+                  value: 45s
                 - name: STEADYBIT_LOG_LEVEL
                   value: INFO
                 - name: STEADYBIT_LOG_FORMAT
@@ -340,6 +380,16 @@ manifest should match snapshot with extra labels:
         spec:
           containers:
             - env:
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_START
+                  value: "20:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_END
+                  value: "06:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_TIMEZONE
+                  value: UTC
+                - name: STEADYBIT_EXTENSION_CHANGE_TICKET_PROPERTY_KEY
+                  value: changeTicket
+                - name: STEADYBIT_EXTENSION_SIMULATED_INCIDENT_AFTER
+                  value: 45s
                 - name: STEADYBIT_LOG_LEVEL
                   value: INFO
                 - name: STEADYBIT_LOG_FORMAT
@@ -413,6 +463,16 @@ manifest should match snapshot with global image pull secrets:
         spec:
           containers:
             - env:
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_START
+                  value: "20:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_END
+                  value: "06:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_TIMEZONE
+                  value: UTC
+                - name: STEADYBIT_EXTENSION_CHANGE_TICKET_PROPERTY_KEY
+                  value: changeTicket
+                - name: STEADYBIT_EXTENSION_SIMULATED_INCIDENT_AFTER
+                  value: 45s
                 - name: STEADYBIT_LOG_LEVEL
                   value: INFO
                 - name: STEADYBIT_LOG_FORMAT
@@ -488,6 +548,16 @@ manifest should match snapshot with global image registry:
         spec:
           containers:
             - env:
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_START
+                  value: "20:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_END
+                  value: "06:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_TIMEZONE
+                  value: UTC
+                - name: STEADYBIT_EXTENSION_CHANGE_TICKET_PROPERTY_KEY
+                  value: changeTicket
+                - name: STEADYBIT_EXTENSION_SIMULATED_INCIDENT_AFTER
+                  value: 45s
                 - name: STEADYBIT_LOG_LEVEL
                   value: INFO
                 - name: STEADYBIT_LOG_FORMAT
@@ -561,6 +631,16 @@ manifest should match snapshot with global priority class:
         spec:
           containers:
             - env:
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_START
+                  value: "20:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_END
+                  value: "06:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_TIMEZONE
+                  value: UTC
+                - name: STEADYBIT_EXTENSION_CHANGE_TICKET_PROPERTY_KEY
+                  value: changeTicket
+                - name: STEADYBIT_EXTENSION_SIMULATED_INCIDENT_AFTER
+                  value: 45s
                 - name: STEADYBIT_LOG_LEVEL
                   value: INFO
                 - name: STEADYBIT_LOG_FORMAT
@@ -635,6 +715,16 @@ manifest should match snapshot with image pull secrets:
         spec:
           containers:
             - env:
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_START
+                  value: "20:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_END
+                  value: "06:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_TIMEZONE
+                  value: UTC
+                - name: STEADYBIT_EXTENSION_CHANGE_TICKET_PROPERTY_KEY
+                  value: changeTicket
+                - name: STEADYBIT_EXTENSION_SIMULATED_INCIDENT_AFTER
+                  value: 45s
                 - name: STEADYBIT_LOG_LEVEL
                   value: INFO
                 - name: STEADYBIT_LOG_FORMAT
@@ -710,6 +800,16 @@ manifest should match snapshot with legacy image name containing registry:
         spec:
           containers:
             - env:
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_START
+                  value: "20:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_END
+                  value: "06:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_TIMEZONE
+                  value: UTC
+                - name: STEADYBIT_EXTENSION_CHANGE_TICKET_PROPERTY_KEY
+                  value: changeTicket
+                - name: STEADYBIT_EXTENSION_SIMULATED_INCIDENT_AFTER
+                  value: 45s
                 - name: STEADYBIT_LOG_LEVEL
                   value: INFO
                 - name: STEADYBIT_LOG_FORMAT
@@ -783,6 +883,16 @@ manifest should match snapshot with mutual TLS:
         spec:
           containers:
             - env:
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_START
+                  value: "20:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_END
+                  value: "06:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_TIMEZONE
+                  value: UTC
+                - name: STEADYBIT_EXTENSION_CHANGE_TICKET_PROPERTY_KEY
+                  value: changeTicket
+                - name: STEADYBIT_EXTENSION_SIMULATED_INCIDENT_AFTER
+                  value: 45s
                 - name: STEADYBIT_LOG_LEVEL
                   value: INFO
                 - name: STEADYBIT_LOG_FORMAT
@@ -876,6 +986,16 @@ manifest should match snapshot with mutual TLS using containerPaths:
         spec:
           containers:
             - env:
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_START
+                  value: "20:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_END
+                  value: "06:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_TIMEZONE
+                  value: UTC
+                - name: STEADYBIT_EXTENSION_CHANGE_TICKET_PROPERTY_KEY
+                  value: changeTicket
+                - name: STEADYBIT_EXTENSION_SIMULATED_INCIDENT_AFTER
+                  value: 45s
                 - name: STEADYBIT_LOG_LEVEL
                   value: INFO
                 - name: STEADYBIT_LOG_FORMAT
@@ -955,6 +1075,16 @@ manifest should match snapshot with podSecurityContext:
         spec:
           containers:
             - env:
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_START
+                  value: "20:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_END
+                  value: "06:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_TIMEZONE
+                  value: UTC
+                - name: STEADYBIT_EXTENSION_CHANGE_TICKET_PROPERTY_KEY
+                  value: changeTicket
+                - name: STEADYBIT_EXTENSION_SIMULATED_INCIDENT_AFTER
+                  value: 45s
                 - name: STEADYBIT_LOG_LEVEL
                   value: INFO
                 - name: STEADYBIT_LOG_FORMAT
@@ -1001,6 +1131,91 @@ manifest should match snapshot with podSecurityContext:
               type: RuntimeDefault
           serviceAccountName: steadybit-extension-scaffold
           volumes: null
+manifest should match snapshot with preflight settings:
+  1: |
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      labels:
+        steadybit.com/discovery-disabled: "true"
+        steadybit.com/extension: "true"
+      name: RELEASE-NAME-steadybit-extension-scaffold
+      namespace: NAMESPACE
+    spec:
+      replicas: 1
+      selector:
+        matchLabels:
+          app.kubernetes.io/instance: RELEASE-NAME
+          app.kubernetes.io/name: steadybit-extension-scaffold
+      template:
+        metadata:
+          annotations:
+            oneagent.dynatrace.com/injection: "false"
+          labels:
+            app.kubernetes.io/instance: RELEASE-NAME
+            app.kubernetes.io/name: steadybit-extension-scaffold
+            steadybit.com/discovery-disabled: "true"
+            steadybit.com/extension: "true"
+        spec:
+          containers:
+            - env:
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_START
+                  value: "09:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_END
+                  value: "17:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_TIMEZONE
+                  value: Europe/Berlin
+                - name: STEADYBIT_EXTENSION_CHANGE_TICKET_PROPERTY_KEY
+                  value: ticket
+                - name: STEADYBIT_EXTENSION_CHANGE_APPROVED_BY_PROPERTY_KEY
+                  value: approvedBy
+                - name: STEADYBIT_EXTENSION_SIMULATED_INCIDENT_AFTER
+                  value: "0"
+                - name: STEADYBIT_LOG_LEVEL
+                  value: INFO
+                - name: STEADYBIT_LOG_FORMAT
+                  value: text
+              image: ghcr.io/steadybit/extension-scaffold:v0.0.0
+              imagePullPolicy: IfNotPresent
+              livenessProbe:
+                failureThreshold: 5
+                httpGet:
+                  path: /health/liveness
+                  port: 8081
+                initialDelaySeconds: 10
+                periodSeconds: 10
+                successThreshold: 1
+                timeoutSeconds: 5
+              name: extension
+              readinessProbe:
+                failureThreshold: 3
+                httpGet:
+                  path: /health/readiness
+                  port: 8081
+                initialDelaySeconds: 10
+                periodSeconds: 10
+                successThreshold: 1
+                timeoutSeconds: 1
+              resources:
+                limits:
+                  cpu: 250m
+                  memory: 128Mi
+                requests:
+                  cpu: 50m
+                  memory: 16Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop:
+                    - ALL
+                readOnlyRootFilesystem: true
+              volumeMounts: null
+          securityContext:
+            runAsNonRoot: true
+            seccompProfile:
+              type: RuntimeDefault
+          serviceAccountName: steadybit-extension-scaffold
+          volumes: null
 manifest should match snapshot with priority class:
   1: |
     apiVersion: apps/v1
@@ -1029,6 +1244,16 @@ manifest should match snapshot with priority class:
         spec:
           containers:
             - env:
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_START
+                  value: "20:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_END
+                  value: "06:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_TIMEZONE
+                  value: UTC
+                - name: STEADYBIT_EXTENSION_CHANGE_TICKET_PROPERTY_KEY
+                  value: changeTicket
+                - name: STEADYBIT_EXTENSION_SIMULATED_INCIDENT_AFTER
+                  value: 45s
                 - name: STEADYBIT_LOG_LEVEL
                   value: INFO
                 - name: STEADYBIT_LOG_FORMAT
@@ -1103,6 +1328,16 @@ manifest should match snapshot without TLS:
         spec:
           containers:
             - env:
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_START
+                  value: "20:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_END
+                  value: "06:00"
+                - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_TIMEZONE
+                  value: UTC
+                - name: STEADYBIT_EXTENSION_CHANGE_TICKET_PROPERTY_KEY
+                  value: changeTicket
+                - name: STEADYBIT_EXTENSION_SIMULATED_INCIDENT_AFTER
+                  value: 45s
                 - name: STEADYBIT_LOG_LEVEL
                   value: INFO
                 - name: STEADYBIT_LOG_FORMAT

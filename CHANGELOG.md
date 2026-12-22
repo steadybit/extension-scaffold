@@ -6,6 +6,7 @@
 - feat: new preflight action "Change ticket check" that reads an experiment property, asks a change system, writes a property back to the run and can stop a running experiment
 - feat: the simple preflight is gone, and the maintenance window check has the id `com.steadybit.extension_scaffold.preflight.maintenance-window`
 - docs: the preflight requests in `README.http` pass the state from one call to the next
+- feat: Helm values under `preflight` for the maintenance window and the change ticket check
 - fix: the log action no longer treats the message as a format string, so a message without `%s` is logged as it is
 - fix: the robot maintenance advice uses the robot icon
 - fix: the requests for attribute descriptions and advice in `README.http` use the paths the extension serves
