@@ -1,6 +1,5 @@
-/*
- * Copyright 2023 steadybit GmbH. All rights reserved.
- */
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2023 Steadybit GmbH
 
 package extrobots
 
@@ -164,7 +163,7 @@ func (l *logAction) Status(_ context.Context, state *LogActionState) (*action_ki
 
 // Stop is called to stop the action
 // It will be called even if the start method did not complete successfully.
-// It should be implemented in a immutable way, as the agent might to retries if the stop method timeouts.
+// It should be implemented in an idempotent way, as the agent might retry if the stop method times out.
 // You can use the result to return messages/errors/metrics or artifacts
 func (l *logAction) Stop(_ context.Context, state *LogActionState) (*action_kit_api.StopResult, error) {
 	log.Info().Str("message", state.FormattedMessage).Msg("Logging in log action **stop**")
