@@ -4,7 +4,7 @@
 #We recommend that you use httpYac to view the document.
 #The easiest way to do this (with a running instance of this extension) is to use Gitpod:
 #
-#http://gitpod.io/#https://github.com/steadybit/extension-scaffold/blob/main/readme.http
+#http://gitpod.io/#https://github.com/steadybit/extension-scaffold/blob/main/README.http
 #
 ## How Extensions work
 #Extensions implement a well-defined HTTP interface that the agent uses to control the
@@ -71,7 +71,7 @@ GET http://localhost:8080/com.steadybit.extension_scaffold.robot/discovery/targe
 #specifically, it informs the platform about human-readable labels.
 
 ###
-GET http://localhost:8080/com.steadybit.extension_scaffold.robot/discovery/attribute-descriptions
+GET http://localhost:8080/discovery/attributes
 ###
 
 ### Discovery Description
@@ -285,7 +285,7 @@ Content-Type: application/json
 #
 #
 #
-#Advice
+## Advice
 #Advice allows you to check for common reliability gaps across your infrastructure and
 #suggest experiments to your users. Thanks to AdviceKit, you can also author your own
 #advice to cover your organization's specific reliability rules.
@@ -293,13 +293,13 @@ Content-Type: application/json
 # Our robot extension implements one piece of advice:
 #
 ###
-GET http://localhost:8080/advice/robot-maintenance
+GET http://localhost:8080/advice/com.steadybit.extension_scaffold.advice.robot-maintenance
 ###
 #
 #Our robot advice defines via the mandatory `assessmentQueryApplicable` that all
 #targets of type robot need to be checked.
 #Next, advice can support different advice's lifecycles (see
-#[Advice Lifecycle(https://docs.steadybit.com/use-steadybit/explorer/advice#advice-lifecycle)).
+#[Advice Lifecycle](https://docs.steadybit.com/use-steadybit/explorer/advice#advice-lifecycle)).
 #Our robot advice requires action for each target where discovery decides maintenance
 #is needed. Furthermore, the advice defines an experiment-based validation for all robots
 #that passed the 'action needed' state. If advice assesses that a specific target is

@@ -1,6 +1,6 @@
 {
 	"name": "Robot maintenance of ${target.attr('robot.name')}",
-	"hypothesis": "In case of am often used robot ${target.attr('robot.name')}, we need to do maintenance by using the log action.",
+	"hypothesis": "In case of an often used robot ${target.attr('robot.name')}, we need to do maintenance by using the log action.",
 	"lanes": [
 		{
 			"steps": [

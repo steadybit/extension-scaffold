@@ -1,6 +1,5 @@
-/*
- * Copyright 2023 steadybit GmbH. All rights reserved.
- */
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2023 Steadybit GmbH
 
 package extrobots
 
@@ -14,6 +13,7 @@ import (
 	"github.com/steadybit/extension-kit/extbuild"
 	"github.com/steadybit/extension-kit/extconversion"
 	"github.com/steadybit/extension-kit/extutil"
+	"strings"
 )
 
 type logAction struct{}
@@ -48,7 +48,7 @@ func (l *logAction) Describe() action_kit_api.ActionDescription {
 		Label:       "Log",
 		Description: "Logs a message for the robot to the extension's console.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
-		Icon:        new(targetIcon),
+		Icon:        new(TargetIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
 			// The target type this action is for
 			TargetType: TargetType,
@@ -117,7 +117,7 @@ func (l *logAction) Prepare(_ context.Context, state *LogActionState, request ac
 		return nil, extension_kit.ToError("Failed to unmarshal the config", err)
 	}
 
-	state.FormattedMessage = fmt.Sprintf(config.Message, request.Target.Name)
+	state.FormattedMessage = formatMessage(config.Message, request.Target.Name)
 	log.Info().Str("message", state.FormattedMessage).Msg("Logging in log action **prepare**")
 
 	return &action_kit_api.PrepareResult{
@@ -163,7 +163,7 @@ func (l *logAction) Status(_ context.Context, state *LogActionState) (*action_ki
 
 // Stop is called to stop the action
 // It will be called even if the start method did not complete successfully.
-// It should be implemented in a immutable way, as the agent might to retries if the stop method timeouts.
+// It should be implemented in an idempotent way, as the agent might retry if the stop method times out.
 // You can use the result to return messages/errors/metrics or artifacts
 func (l *logAction) Stop(_ context.Context, state *LogActionState) (*action_kit_api.StopResult, error) {
 	log.Info().Str("message", state.FormattedMessage).Msg("Logging in log action **stop**")
@@ -176,4 +176,11 @@ func (l *logAction) Stop(_ context.Context, state *LogActionState) (*action_kit_
 				Message: fmt.Sprintf("Stopped logging \"%s\"", state.FormattedMessage),
 			},
 		})}, nil
+}
+
+// formatMessage inserts the robot name wherever the message says %s. The message is typed by the
+// user, so it must not be used as a format string: a message without %s, or with another verb,
+// would end up in the log with fmt's error markers.
+func formatMessage(message string, robotName string) string {
+	return strings.ReplaceAll(message, "%s", robotName)
 }
