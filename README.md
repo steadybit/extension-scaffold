@@ -24,7 +24,7 @@ When you click one of these buttons, you will be directed to an online editor wi
 **Note:** We recommend that you [understand the extension mechanism](#understanding-the-extension-mechanism) before following these instructions.
 
 This repository ships with everything Steadybit extensions might need:
- - Basic usage of and initialization for ActionKit, DiscoveryKit, EventKit and ExtensionKit.
+ - Basic usage of and initialization for ActionKit, AdviceKit, DiscoveryKit, EventKit, PreflightKit and ExtensionKit.
  - Extension configuration support.
  - Dockerfile and Helm chart.
  - GitHub actions for building, testing and publishing Docker images and Helm charts.

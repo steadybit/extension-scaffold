@@ -105,7 +105,8 @@ func main() {
 }
 
 // ExtensionListResponse exists to merge the possible root path responses supported by the
-// various extension kits. In this case, the response for ActionKit, DiscoveryKit and EventKit.
+// various extension kits. In this case, the response for ActionKit, DiscoveryKit, EventKit,
+// AdviceKit and PreflightKit.
 type ExtensionListResponse struct {
 	action_kit_api.ActionList       `json:",inline"`
 	discovery_kit_api.DiscoveryList `json:",inline"`
@@ -133,7 +134,7 @@ func getExtensionList() ExtensionListResponse {
 		AdviceList: advice_kit_sdk.GetAdviceList(),
 
 		// See this document to learn more about the preflight list:
-		// https://github.com/steadybit/preflight-kit/main/docs/preflight-api.md#index-response
+		// https://github.com/steadybit/preflight-kit/blob/main/docs/preflight-api.md#preflight-list
 		PreflightList: preflight_kit_sdk.GetPreflightList(),
 	}
 }
