@@ -10,6 +10,7 @@ import (
 	// Bundles the timezone database, so that timezones other than UTC work in a container image without one.
 	_ "time/tzdata"
 
+	"github.com/rs/zerolog/log"
 	"github.com/steadybit/extension-kit/extbuild"
 	"github.com/steadybit/extension-kit/extutil"
 	"github.com/steadybit/extension-scaffold/config"
@@ -26,6 +27,7 @@ const maintenanceWindowIcon = "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGh
 // every call, it also works for the trigger "While the experiment is running": when the window
 // closes during a run, the next check fails and Steadybit cancels the experiment.
 type MaintenanceWindowPreflight struct {
+	window *dailyWindow
 	// now is the clock. Tests replace it.
 	now func() time.Time
 }
@@ -35,8 +37,14 @@ type MaintenanceWindowPreflight struct {
 type MaintenanceWindowPreflightState struct {
 }
 
+// NewMaintenanceWindowPreflight reads the window from the configuration. A window that cannot be
+// read stops the extension at startup, instead of failing the first experiment that is checked.
 func NewMaintenanceWindowPreflight() *MaintenanceWindowPreflight {
-	return &MaintenanceWindowPreflight{now: time.Now}
+	window, err := parseWindow(config.Config.MaintenanceWindowStart, config.Config.MaintenanceWindowEnd, config.Config.MaintenanceWindowTimezone)
+	if err != nil {
+		log.Fatal().Err(err).Msg("Failed to read the maintenance window from the configuration.")
+	}
+	return &MaintenanceWindowPreflight{window: window, now: time.Now}
 }
 
 // Make sure the preflight implements all required interfaces
@@ -73,12 +81,7 @@ func (preflight *MaintenanceWindowPreflight) Start(_ context.Context, _ *Mainten
 
 // Status decides. Steadybit calls it until the result says `Completed: true`.
 func (preflight *MaintenanceWindowPreflight) Status(_ context.Context, _ *MaintenanceWindowPreflightState) (*preflight_kit_api.StatusResult, error) {
-	window, err := parseWindow(config.Config.MaintenanceWindowStart, config.Config.MaintenanceWindowEnd, config.Config.MaintenanceWindowTimezone)
-	if err != nil {
-		// A returned error is a technical problem: Steadybit shows the preflight as errored, not as failed.
-		return nil, err
-	}
-
+	window := preflight.window
 	now := preflight.now().In(window.location)
 	if window.contains(now) {
 		return &preflight_kit_api.StatusResult{Completed: true}, nil
@@ -91,15 +94,16 @@ func (preflight *MaintenanceWindowPreflight) Status(_ context.Context, _ *Mainte
 		Error: &preflight_kit_api.PreflightKitError{
 			Title: "Outside maintenance window",
 			Detail: extutil.Ptr(fmt.Sprintf("Experiments may run between %s and %s (%s). It is %s now. Run the experiment inside the window.",
-				window.start, window.end, window.location, now.Format("15:04"))),
+				formatTimeOfDay(window.start), formatTimeOfDay(window.end), window.location, now.Format("15:04"))),
 			Status: extutil.Ptr(preflight_kit_api.Failed),
 		},
 	}, nil
 }
 
+// dailyWindow is a time window that repeats every day. start and end are minutes since midnight.
 type dailyWindow struct {
-	start    string
-	end      string
+	start    int
+	end      int
 	location *time.Location
 }
 
@@ -108,19 +112,34 @@ func parseWindow(start, end, timezone string) (*dailyWindow, error) {
 	if err != nil {
 		return nil, fmt.Errorf("maintenance window timezone %q is unknown: %w", timezone, err)
 	}
-	for _, value := range []string{start, end} {
-		if _, err := time.Parse("15:04", value); err != nil {
-			return nil, fmt.Errorf("maintenance window time %q is not in the format HH:MM: %w", value, err)
-		}
+	startMinutes, err := parseTimeOfDay(start)
+	if err != nil {
+		return nil, err
 	}
-	return &dailyWindow{start: start, end: end, location: location}, nil
+	endMinutes, err := parseTimeOfDay(end)
+	if err != nil {
+		return nil, err
+	}
+	return &dailyWindow{start: startMinutes, end: endMinutes, location: location}, nil
+}
+
+func parseTimeOfDay(value string) (int, error) {
+	parsed, err := time.Parse("15:04", value)
+	if err != nil {
+		return 0, fmt.Errorf("maintenance window time %q is not a time of day like 20:00: %w", value, err)
+	}
+	return parsed.Hour()*60 + parsed.Minute(), nil
+}
+
+func formatTimeOfDay(minutes int) string {
+	return fmt.Sprintf("%02d:%02d", minutes/60, minutes%60)
 }
 
 // contains reports whether the time of day of t lies in the window. The start is part of the
 // window, the end is not. A window whose end is before its start runs over midnight, and a
 // window whose start equals its end covers the whole day.
 func (w *dailyWindow) contains(t time.Time) bool {
-	timeOfDay := t.Format("15:04")
+	timeOfDay := t.Hour()*60 + t.Minute()
 	if w.start == w.end {
 		return true
 	}

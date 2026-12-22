@@ -39,9 +39,11 @@ type ChangeTicketPreflight struct {
 
 // ChangeTicketPreflightState is what the preflight remembers between the calls of one execution.
 //
-// The extension itself keeps nothing in memory. Steadybit sends the state returned by one call
-// along with the next call, so the preflight also works when the extension restarts or runs with
-// several replicas. Only exported fields are part of the state.
+// The preflight keeps nothing itself. Steadybit sends the state returned by one call along with
+// the next call, so the preflight also works when the extension restarts or runs with several
+// replicas. Only exported fields are part of the state. (For a preflight with a cancel endpoint,
+// the SDK remembers the state of the executions in progress, to cancel them when the extension
+// shuts down.)
 type ChangeTicketPreflightState struct {
 	TicketId string
 	// ExperimentStarted is when the experiment run started. It is not set for a check before the start.
@@ -77,8 +79,8 @@ func (preflight *ChangeTicketPreflight) Describe() preflight_kit_api.PreflightDe
 		Status: preflight_kit_api.MutatingEndpointReferenceWithCallInterval{
 			CallInterval: extutil.Ptr("1s"),
 		},
-		// Declaring the cancel endpoint is optional. Steadybit calls it when the check is no longer
-		// needed, for example because the experiment was canceled while the check was still waiting.
+		// Declaring the cancel endpoint is optional. Steadybit calls it at the end of every execution
+		// of the preflight, whether it passed, said no, or was abandoned half way.
 		Cancel: &preflight_kit_api.MutatingEndpointReference{},
 	}
 }
@@ -146,8 +148,9 @@ func (preflight *ChangeTicketPreflight) approved(state *ChangeTicketPreflightSta
 		},
 	}
 
-	// Write who approved the ticket to the run, once, with the check before the start. The property
-	// needs a property definition in Steadybit, and it must be editable during the run.
+	// Write who approved the ticket to the run, once, with the check before the start. This is off
+	// until a property key is configured: the property must exist in Steadybit and be editable in
+	// the experiment run, otherwise Steadybit rejects the update and the preflight counts as errored.
 	if key := config.Config.ChangeApprovedByPropertyKey; key != "" && state.ExperimentStarted == nil {
 		result.Modifications = &preflight_kit_api.ExecutionModifications{
 			preflight_kit_api.ExecutionModificationSetPropertyValue{
@@ -160,10 +163,11 @@ func (preflight *ChangeTicketPreflight) approved(state *ChangeTicketPreflightSta
 	return result
 }
 
-// Cancel is called when Steadybit no longer needs the answer. A preflight that reserved
+// Cancel is called at the end of every execution: after an answer, and also when Steadybit no
+// longer needs one, for example because the experiment was canceled. A preflight that reserved
 // something in Start, or that started work elsewhere, releases it here.
 func (preflight *ChangeTicketPreflight) Cancel(_ context.Context, state *ChangeTicketPreflightState) (*preflight_kit_api.CancelResult, error) {
-	log.Info().Msgf("Change ticket check for %s canceled after %d lookups.", state.TicketId, state.Lookups)
+	log.Debug().Msgf("Change ticket check for %s ended after %d lookups. Nothing to clean up.", state.TicketId, state.Lookups)
 	return &preflight_kit_api.CancelResult{}, nil
 }
 

@@ -31,9 +31,10 @@ type Specification struct {
 	// The change ticket preflight reads the ticket from the experiment property with this key.
 	// variable STEADYBIT_EXTENSION_CHANGE_TICKET_PROPERTY_KEY="changeTicket".
 	ChangeTicketPropertyKey string `json:"changeTicketPropertyKey" split_words:"true" required:"false" default:"changeTicket"`
-	// The change ticket preflight writes who approved the ticket to the property with this key. Leave it
-	// empty to write nothing. variable STEADYBIT_EXTENSION_CHANGE_APPROVED_BY_PROPERTY_KEY="changeApprovedBy".
-	ChangeApprovedByPropertyKey string `json:"changeApprovedByPropertyKey" split_words:"true" required:"false" default:"changeApprovedBy"`
+	// The change ticket preflight writes who approved the ticket to the property with this key. Empty by
+	// default, which writes nothing: the property must exist in Steadybit and be editable in the experiment
+	// run. variable STEADYBIT_EXTENSION_CHANGE_APPROVED_BY_PROPERTY_KEY="changeApprovedBy".
+	ChangeApprovedByPropertyKey string `json:"changeApprovedByPropertyKey" split_words:"true" required:"false"`
 	// The mock change system reports an incident this long after an experiment started, so that you can
 	// watch a preflight cancel a running experiment. It only has an effect when the change ticket check is
 	// used with the trigger "While the experiment is running". Set it to 0 to never report an incident.
