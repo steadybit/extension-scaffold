@@ -29,7 +29,8 @@ your extension. Keep that one and delete the other:
 
 - **Extensions maintained by Steadybit** are part of the agent's Helm chart. Keep "Via the agent Helm chart".
 - **All other extensions**, such as the one you build for your own organization, are not part of the agent's
-  Helm chart. Keep "Via the extension's own Helm chart".
+  Helm chart. Keep "Via the extension's own Helm chart". You are free to distribute your extension in any other
+  way as well; describe it here if you do.
 
 ### Kubernetes
 
@@ -76,8 +77,11 @@ helm upgrade steadybit-extension-scaffold \
 
 ### Linux package
 
-TODO Linux packages are only built for extensions maintained by Steadybit, and only when `build_linux_packages`
-is switched on in `.github/workflows/ci.yml`. Delete this section if that is not the case for your extension.
+TODO this scaffold builds a container image and a Helm chart, but no Linux package: `build_linux_packages` is
+switched off in `.github/workflows/ci.yml`, and there is no packaging configuration. The text below describes how
+the extensions maintained by Steadybit are installed, from Steadybit's package repositories. If you package your
+extension for Linux hosts yourself, describe here where to get your package and how to install it. If you do not,
+delete this section.
 
 Use
 our [agent-linux.sh script](https://docs.steadybit.com/install-and-configure/install-agent/install-on-linux-hosts)
