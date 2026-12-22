@@ -30,14 +30,22 @@ extensions:
 
 ## Installation
 
+TODO this section describes two ways to install the extension on Kubernetes. Only one of them applies to
+your extension. Keep that one and delete the other:
+
+- **Extensions maintained by Steadybit** are part of the agent's Helm chart. Keep "Via the agent Helm chart".
+- **All other extensions**, such as the one you build for your own organization, are not part of the agent's
+  Helm chart. Keep "Via the extension's own Helm chart". You are free to distribute your extension in any other
+  way as well; describe it here if you do.
+
 ### Kubernetes
 
 Detailed information about agent and extension installation in kubernetes can also be found in
 our [documentation](https://docs.steadybit.com/install-and-configure/install-agent/install-on-kubernetes).
 
-#### Recommended (via agent Helm chart)
+#### Via the agent Helm chart (extensions maintained by Steadybit)
 
-All extensions provide a helm chart that is also integrated in the
+The extension is integrated in the
 [helm-chart](https://github.com/steadybit/helm-charts/tree/main/charts/steadybit-agent) of the agent.
 
 You must provide additional values to activate this extension.
@@ -50,10 +58,16 @@ Additional configuration options can be found in
 the [helm-chart](https://github.com/steadybit/extension-scaffold/blob/main/charts/steadybit-extension-scaffold/values.yaml) of the
 extension.
 
-#### Alternative (via own Helm chart)
+If you need more control, you can also install the extension via its own Helm chart, as described below.
 
-If you need more control, you can install the extension via its
-dedicated [helm-chart](https://github.com/steadybit/extension-scaffold/blob/main/charts/steadybit-extension-scaffold).
+#### Via the extension's own Helm chart (all other extensions)
+
+Install the extension via its
+dedicated [helm-chart](https://github.com/steadybit/extension-scaffold/blob/main/charts/steadybit-extension-scaffold),
+into the namespace of the agent.
+
+TODO the Helm repository below is served from the `gh-pages` branch of your repository. Replace `steadybit.github.io`
+with the GitHub Pages host of your organization.
 
 ```bash
 helm repo add steadybit-extension-scaffold https://steadybit.github.io/extension-scaffold
@@ -68,6 +82,12 @@ helm upgrade steadybit-extension-scaffold \
 ```
 
 ### Linux package
+
+TODO this scaffold builds a container image and a Helm chart, but no Linux package: `build_linux_packages` is
+switched off in `.github/workflows/ci.yml`, and there is no packaging configuration. The text below describes how
+the extensions maintained by Steadybit are installed, from Steadybit's package repositories. If you package your
+extension for Linux hosts yourself, describe here where to get your package and how to install it. If you do not,
+delete this section.
 
 Use
 our [agent-linux.sh script](https://docs.steadybit.com/install-and-configure/install-agent/install-on-linux-hosts)

@@ -1,6 +1,5 @@
-/*
- * Copyright 2023 steadybit GmbH. All rights reserved.
- */
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2023 Steadybit GmbH
 
 package extrobots
 
@@ -43,7 +42,7 @@ func (d *robotDiscovery) DescribeTarget() discovery_kit_api.TargetDescription {
 	return discovery_kit_api.TargetDescription{
 		Id:      TargetType,
 		Version: extbuild.GetSemverVersionStringOrUnknown(),
-		Icon:    new(targetIcon),
+		Icon:    new(TargetIcon),
 
 		// Labels used in the UI
 		Label: discovery_kit_api.PluralLabel{One: "Robot", Other: "Robots"},

@@ -6,6 +6,11 @@
 - feat: new preflight action "Change ticket check" that reads an experiment property, asks a change system, writes a property back to the run and can stop a running experiment
 - feat: the simple preflight is gone, and the maintenance window check has the id `com.steadybit.extension_scaffold.preflight.maintenance-window`
 - docs: the preflight requests in `README.http` pass the state from one call to the next
+- fix: the log action no longer treats the message as a format string, so a message without `%s` is logged as it is
+- fix: the robot maintenance advice uses the robot icon
+- fix: the requests for attribute descriptions and advice in `README.http` use the paths the extension serves
+- fix: the GitHub Codespaces setup starts the extension again
+- fix: the Helm chart version is 1.1.0, so that `helm install` no longer picks the chart 1.0.32 from January 2025
 
 ## v1.0.26
 

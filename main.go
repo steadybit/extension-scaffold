@@ -81,7 +81,7 @@ func main() {
 	// Register the handler for the advice endpoint
 	advice_kit_sdk.RegisterAdvice(config.Config.AdviceConfig, robot_maintenance.GetAdviceDescriptionRobotMaintenance)
 
-	//This will install a signal handlder, that will stop active actions when receiving a SIGURS1, SIGTERM or SIGINT
+	//This will install a signal handler, that will stop active actions when receiving a SIGUSR1, SIGTERM or SIGINT
 	extsignals.ActivateSignalHandlers()
 
 	//This will register the coverage endpoints for the extension (used by action_kit_test)
