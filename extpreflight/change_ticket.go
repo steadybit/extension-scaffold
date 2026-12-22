@@ -116,7 +116,8 @@ func (preflight *ChangeTicketPreflight) Status(_ context.Context, state *ChangeT
 	ticket, err := preflight.changes.lookup(state.TicketId)
 	if err != nil {
 		// A returned error is a technical problem: Steadybit shows the preflight as errored, not as failed.
-		return nil, extension_kit.ToError(fmt.Sprintf("Failed to look up change ticket %s", state.TicketId), err)
+		// Return a pointer: the SDK only passes the title and detail of a *ExtensionError on to Steadybit.
+		return nil, extutil.Ptr(extension_kit.ToError(fmt.Sprintf("Failed to look up change ticket %s", state.TicketId), err))
 	}
 
 	switch ticket.Status {

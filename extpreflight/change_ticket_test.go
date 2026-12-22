@@ -8,6 +8,7 @@ import (
 	"testing"
 	"time"
 
+	extension_kit "github.com/steadybit/extension-kit"
 	"github.com/steadybit/extension-kit/extutil"
 	"github.com/steadybit/extension-scaffold/config"
 	"github.com/steadybit/preflight-kit/go/preflight_kit_api"
@@ -142,7 +143,11 @@ func Test_ChangeTicketPreflight_Status(t *testing.T) {
 		result, err := preflight.Status(context.Background(), &ChangeTicketPreflightState{TicketId: "CHG-9999"})
 
 		assert.Nil(t, result)
-		assert.ErrorContains(t, err, "Failed to look up change ticket CHG-9999")
+		// The SDK looks for a pointer, as checked here. Anything else it shows as "Failed to read preflight status".
+		var extensionError *extension_kit.ExtensionError
+		require.ErrorAs(t, err, &extensionError)
+		assert.Equal(t, "Failed to look up change ticket CHG-9999", extensionError.Title)
+		assert.Equal(t, "change system did not answer", *extensionError.Detail)
 	})
 }
 
