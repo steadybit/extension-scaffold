@@ -60,6 +60,20 @@ spec:
             - name: STEADYBIT_EXTENSION_DISCOVERY_ATTRIBUTES_EXCLUDES_ROBOT
               value: {{ join "," .Values.discovery.attributes.excludes.robot | quote }}
             {{- end }}
+            - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_START
+              value: {{ .Values.preflight.maintenanceWindow.start | quote }}
+            - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_END
+              value: {{ .Values.preflight.maintenanceWindow.end | quote }}
+            - name: STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_TIMEZONE
+              value: {{ .Values.preflight.maintenanceWindow.timezone | quote }}
+            - name: STEADYBIT_EXTENSION_CHANGE_TICKET_PROPERTY_KEY
+              value: {{ .Values.preflight.changeTicket.propertyKey | quote }}
+            {{- if .Values.preflight.changeTicket.approvedByPropertyKey }}
+            - name: STEADYBIT_EXTENSION_CHANGE_APPROVED_BY_PROPERTY_KEY
+              value: {{ .Values.preflight.changeTicket.approvedByPropertyKey | quote }}
+            {{- end }}
+            - name: STEADYBIT_EXTENSION_SIMULATED_INCIDENT_AFTER
+              value: {{ .Values.preflight.changeTicket.simulatedIncidentAfter | quote }}
             {{- include "extensionlib.deployment.env" (list .) | nindent 12 }}
             {{- with .Values.extraEnv }}
               {{- toYaml . | nindent 12 }}

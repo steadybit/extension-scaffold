@@ -313,87 +313,110 @@ GET http://localhost:8080/advice/com.steadybit.extension_scaffold.advice.robot-m
 #
 #
 ## Preflights
-#Preflights are checks that run before experiment execution to validate whether an experiment
-#should be allowed to run based on predefined criteria. Preflights can prevent experiment
-#execution if certain conditions are not met, such as being within a maintenance window.
+#Preflights decide whether an experiment may run. Steadybit asks them before an experiment
+#starts and, if you want, again and again while it runs. A preflight that says no before the
+#start blocks the experiment. A preflight that says no during the run cancels it.
 #
-#Extensions can contribute custom preflight actions by implementing the PreflightKit interface.
+#Extensions contribute preflight actions by implementing the PreflightKit interface. Our
+#extension ships two:
 #
-#Preflight actions expose endpoints to list available checks, describe them, and execute them.
-#The execution follows a lifecycle of start, status, and cancel phases that ensure proper
-#validation of conditions before allowing experiment execution.
+# - the maintenance window check, the smallest useful preflight: it looks at the clock only.
+# - the change ticket check: it reads an experiment property, asks a change system, writes a
+#   property back to the run and stops a running experiment when an incident opens.
 #
 ### Preflight List
-#The preflight list returns all supported preflight actions provided by the extension.
-#This is the entry point for discovering what preflight actions the extension offers.
+#The root path lists the preflight actions of the extension, next to everything else it offers.
 
 ###
 GET http://localhost:8080/
 ###
 
-#Our extension returns a list of supported preflight actions, for example a
-#maintenance window check. The response includes paths to get more details about each check.
-#
 ### Preflight Description
-#The preflight description provides metadata about a specific preflight action, including
-#what it's called, what it does, and what endpoints to call during execution.
+#The description tells Steadybit how to show the preflight action, and which endpoints to call.
 
 ###
-GET http://localhost:8080/com.example.preflights.maintenance-window
+GET http://localhost:8080/com.steadybit.extension_scaffold.preflight.change-ticket
 ###
 
-#The description includes properties like id, label, description, and version, as well as
-#references to the start, status, and cancel endpoints that implement the preflight action's lifecycle.
-#
 ### Preflight Execution
-#Preflight execution follows a three-phase lifecycle: start, status, and cancel.
+#An execution starts with one call to start, followed by calls to status until the preflight
+#has an answer. The extension keeps nothing in memory between these calls: every response may
+#carry a state, and Steadybit sends that state along with the next request.
 #
 #### Start
-#The start phase initiates the preflight action process with information about the experiment
-#that is about to be executed.
+#Start receives the experiment run that Steadybit asks about: its name, steps, targets,
+#properties and who started it. The change ticket check reads the property `changeTicket`.
+#The mock change system knows CHG-1001 (approved), CHG-1002 (waiting for approval),
+#CHG-1003 (rejected) and CHG-9999 (the change system cannot be reached).
 
 ###
-POST http://localhost:8080/com.example.preflights.maintenance-window/start
+POST http://localhost:8080/com.steadybit.extension_scaffold.preflight.change-ticket/start
 Content-Type: application/json
 
 {
   "preflightActionExecutionId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
   "experimentExecution": {
     "id": 123,
-    "name": "Check Robot API Resilience",
-    "description": "This experiment tests the resilience of our robot API"
+    "key": "ADM-1",
+    "name": "Robot API survives the loss of a robot",
+    "properties": {
+      "changeTicket": "CHG-1001"
+    }
   }
 }
 ###
 
+#The response carries the state. Remove the property from the request and send it again:
+#the response then has an error with the status `failed`. That is how a preflight says no.
+#
 #### Status
-#The status phase checks if the preflight action has completed and whether it was successful.
-#For long-running checks, this endpoint will be called repeatedly at the interval specified
-#in the preflight description.
+#Status is called at the interval given in the description until the response says
+#`"completed": true`. Pass the state of the previous response.
 
 ###
-POST http://localhost:8080/com.example.preflights.maintenance-window/status
+POST http://localhost:8080/com.steadybit.extension_scaffold.preflight.change-ticket/status
 Content-Type: application/json
 
 {
-  "preflightActionExecutionId": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+  "preflightActionExecutionId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "state": {
+    "TicketId": "CHG-1001",
+    "ExperimentStarted": null
+  }
 }
 ###
 
-#The status response indicates whether the check is completed, and if there's an error that
-#should prevent the experiment from running.
+#The ticket is approved: the response is completed, has no error and carries a summary for the
+#experiment run. Started with `STEADYBIT_EXTENSION_CHANGE_APPROVED_BY_PROPERTY_KEY=changeApprovedBy`,
+#it also asks Steadybit to write who approved the ticket to that property of the run.
+#
+#A completed response with an error blocks the experiment. Try `"TicketId": "CHG-1002"`, which
+#is still waiting for approval, or `"TicketId": "CHG-1003"`, which was rejected.
 #
 #### Cancel
-#The cancel phase allows cleanup of any resources associated with a preflight action,
-#particularly important for long-running checks.
-
-###
-POST http://localhost:8080/com.example.preflights.maintenance-window/cancel
-Content-Type: application/json
-
-{
-  "preflightActionExecutionId": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
-}
-###
-
+#A preflight may also declare a cancel endpoint, to release what it reserved in start. The
+#change ticket check reserves nothing, so it has none.
+#
+### While the experiment is running
+#With the trigger "While the experiment is running", Steadybit starts a new execution at every
+#interval. The run in the start request then has a start time. So that you can watch the change
+#ticket check cancel a running experiment, the mock change system reports an incident 45 seconds
+#after the start of every experiment. Change the time with
+#`STEADYBIT_EXTENSION_SIMULATED_INCIDENT_AFTER`, or set it to 0 to never report an incident.
+#
+### Try it in Steadybit
+#The requests above talk to the extension directly. To see the change ticket check decide about
+#real experiments, set up three things in Steadybit:
+#
+# 1. Settings > Properties: create a property with the API name `changeTicket` (type String) and
+#    assign it to all experiments. The check reads the ticket from it.
+# 2. Settings > Integrations > Preflight actions: add an integration for the action "Change ticket
+#    check". Turn on "While the experiment is running" to also see the incident stop a run.
+# 3. Optional, to see the write-back: create a second property `changeApprovedBy` (type String),
+#    assign it to all experiments and allow editing its value in the experiment run. Then start
+#    the extension with `STEADYBIT_EXTENSION_CHANGE_APPROVED_BY_PROPERTY_KEY=changeApprovedBy`.
+#    Without the property, Steadybit rejects the update and shows the preflight as errored.
+#
+#An experiment without a ticket is now blocked, and one with `changeTicket` set to CHG-1001 runs.
+#
 #Refer to the [PreflightKit documentation](https://github.com/steadybit/preflight-kit/blob/main/docs/preflight-api.md) to learn more.

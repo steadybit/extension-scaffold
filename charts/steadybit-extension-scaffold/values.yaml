@@ -143,3 +143,19 @@ discovery:
     excludes:
       # discovery.attributes.excludes.robot -- List of attributes to exclude from Robot discovery.
       robot: []
+
+preflight:
+  maintenanceWindow:
+    # preflight.maintenanceWindow.start -- Time of day (HH:MM) from which the maintenance window check lets experiments run.
+    start: "20:00"
+    # preflight.maintenanceWindow.end -- Time of day (HH:MM) at which the maintenance window ends. An end before the start runs over midnight.
+    end: "06:00"
+    # preflight.maintenanceWindow.timezone -- Timezone of the maintenance window, for example Europe/Berlin.
+    timezone: "UTC"
+  changeTicket:
+    # preflight.changeTicket.propertyKey -- Experiment property the change ticket check reads the ticket from.
+    propertyKey: "changeTicket"
+    # preflight.changeTicket.approvedByPropertyKey -- Property the change ticket check writes the approver to. The property must exist in Steadybit and be editable in the experiment run. Empty writes nothing.
+    approvedByPropertyKey: ""
+    # preflight.changeTicket.simulatedIncidentAfter -- How long after an experiment's start the mock change system reports an incident. "0" never reports one.
+    simulatedIncidentAfter: "45s"

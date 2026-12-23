@@ -11,6 +11,12 @@ a [pull request](https://github.com/steadybit/reliability-hub-db) and add a link
 |-----------------------------------------------------------|--------------------------------------|-----------------------------------------------------------------------------------------------------------------------|----------|-------------------------|
 | `STEADYBIT_EXTENSION_ROBOT_NAMES`                         |                                      | Comma-separated list of discoverable robots                                                                           | yes      | Bender,Terminator,R2-D2 |
 | `STEADYBIT_EXTENSION_DISCOVERY_ATTRIBUTES_EXCLUDES_ROBOT` | `discovery.attributes.excludes.robot | List of Robot Attributes which will be excluded during discovery. Checked by key equality and supporting trailing "*" | no       |                         |
+| `STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_START`            | `preflight.maintenanceWindow.start` | Time of day (HH:MM) from which the maintenance window check lets experiments run                                      | no       | 20:00                   |
+| `STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_END`              | `preflight.maintenanceWindow.end` | Time of day (HH:MM) at which the maintenance window ends. An end before the start runs over midnight                  | no       | 06:00                   |
+| `STEADYBIT_EXTENSION_MAINTENANCE_WINDOW_TIMEZONE`         | `preflight.maintenanceWindow.timezone` | Timezone of the maintenance window, for example `Europe/Berlin`                                                       | no       | UTC                     |
+| `STEADYBIT_EXTENSION_CHANGE_TICKET_PROPERTY_KEY`          | `preflight.changeTicket.propertyKey` | Experiment property the change ticket check reads the ticket from                                                     | no       | changeTicket            |
+| `STEADYBIT_EXTENSION_CHANGE_APPROVED_BY_PROPERTY_KEY`     | `preflight.changeTicket.approvedByPropertyKey` | Property the change ticket check writes the approver to. Empty writes nothing                                         | no       |                         |
+| `STEADYBIT_EXTENSION_SIMULATED_INCIDENT_AFTER`            | `preflight.changeTicket.simulatedIncidentAfter` | How long after an experiment's start the mock change system reports an incident. `0` never reports one                | no       | 45s                     |
 
 Beyond the settings above, this extension supports the configuration common to all Steadybit
 extensions:
